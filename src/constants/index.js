@@ -530,8 +530,8 @@ export const socialMedia = [
 
 export const aboutMe = {
   name: "Venkatraman Sundararajan",
-  heroRole: "Senior Software Development Engineer in Test",
-  tagLinePrimary: "Senior SDET @ HackerRank",
+  heroRole: "Leas Software Development Engineer in Test",
+  tagLinePrimary: "Lead SDET @ HackerRank",
   tagLineSecondary:
     "AI-Driven Test Automation Platforms | Engineering Productivity | Scalable QA Architecture | Accessibility & Observability | Reliable Releases at Scale",
   intro:
