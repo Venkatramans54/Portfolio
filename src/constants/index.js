@@ -184,7 +184,7 @@ export const experiences = [
     link: "https://www.hackerrank.com/",
     positions: [
       {
-        title: "Senior Software Development Engineer in Test",
+        title: "Lead Software Development Engineer in Test",
         duration: "February 2022 - Present",
         content: [
           {
@@ -530,7 +530,7 @@ export const socialMedia = [
 
 export const aboutMe = {
   name: "Venkatraman Sundararajan",
-  heroRole: "Leas Software Development Engineer in Test",
+  heroRole: "Lead Software Development Engineer in Test",
   tagLinePrimary: "Lead SDET @ HackerRank",
   tagLineSecondary:
     "AI-Driven Test Automation Platforms | Engineering Productivity | Scalable QA Architecture | Accessibility & Observability | Reliable Releases at Scale",
