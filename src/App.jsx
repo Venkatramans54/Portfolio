@@ -1,77 +1,85 @@
 import React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  MotionConfig,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import styles from "./style";
 
 import {
   Navbar,
   Hero,
-  Education,
+  Stats,
   SkillsAndExperience,
   Footer,
   Projects,
   Loading,
-  Achievements,
   BackToTop,
 } from "./components";
+
+const ScrollProgress = () => {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.4 });
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="fixed left-0 top-0 z-[60] h-[2px] w-full origin-left bg-gradient-to-r from-cyan-200 via-teal-300 to-cyan-500"
+      style={{ scaleX }}
+    />
+  );
+};
 
 const App = () => {
   const [isLoading, setIsLoading] = React.useState(true);
 
   React.useEffect(() => {
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 1200);
+    const timer = setTimeout(() => setIsLoading(false), 1200);
+    return () => clearTimeout(timer);
   }, []);
 
   return (
-    // A div to wrap the entire application
-    <div className="site-shell bg-primary w-full overflow-hidden">
-      <div className="site-grain pointer-events-none fixed inset-0 z-[1]" />
-      <AnimatePresence>
-        {isLoading ? (
-          <Loading key="loading" />
-        ) : (
-          <motion.section
-            key="content"
-            className="relative z-[2]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-          >
-            <div className={`${styles.paddingX} ${styles.flexCenter}`}>
-              <div className={`${styles.boxWidth}`}>
-                <Navbar />
-              </div>
-            </div>
-
-            <div className={`bg-primary ${styles.flexStart} pt-[36px] md:pt-[44px]`}>
-              <div className={`${styles.boxWidth}`}>
-                <Hero />
-              </div>
-            </div>
-
-            <div
-              className={`bg-primary ${styles.flexCenter} ${styles.paddingX}`}
+    <MotionConfig reducedMotion="user">
+      <div className="site-shell bg-primary w-full overflow-hidden">
+        <div className="site-aurora" aria-hidden="true" />
+        <div className="site-grain pointer-events-none fixed inset-0 z-[1]" />
+        <AnimatePresence>
+          {isLoading ? (
+            <Loading key="loading" />
+          ) : (
+            <motion.main
+              key="content"
+              className="relative z-[2]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className={`${styles.boxWidth}`}>
-                <SkillsAndExperience />
-                <Education />
+              <ScrollProgress />
+              <Navbar />
+
+              <div className={`${styles.paddingX} ${styles.flexCenter} pt-[88px] md:pt-[104px]`}>
+                <div className={`${styles.boxWidth}`}>
+                  <Hero />
+                  <Stats />
+                </div>
               </div>
-            </div>
-            <Achievements />
-            <div
-              className={`bg-primary ${styles.flexCenter} ${styles.paddingX}`}
-            >
-              <div className={`${styles.boxWidth}`}>
-                <Projects />
+
+              <div className={`${styles.flexCenter} ${styles.paddingX}`}>
+                <div className={`${styles.boxWidth}`}>
+                  <SkillsAndExperience />
+                  <Projects />
+                </div>
               </div>
-            </div>
-            <Footer />
-            <BackToTop />
-          </motion.section>
-        )}
-      </AnimatePresence>
-    </div>
+
+              <Footer />
+              <BackToTop />
+            </motion.main>
+          )}
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
   );
 };
 

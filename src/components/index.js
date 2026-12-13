@@ -6,10 +6,9 @@ import Education from "./Education";
 import SkillsAndExperience from "./SkillsAndExperience";
 import Projects from "./Projects";
 import Footer from "./Footer";
-import Button from "./Button";
 import Loading from "./Loading";
-import Achievements from "./Achievements";
 import BackToTop from "./BackToTop";
+import Stats from "./Stats";
 
 
 export {
@@ -19,8 +18,7 @@ export {
     SkillsAndExperience,
     Projects,
     Footer,
-    Button,
     Loading,
-    Achievements,
     BackToTop,
+    Stats,
 };

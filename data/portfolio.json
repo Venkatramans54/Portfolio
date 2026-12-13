@@ -1,0 +1,574 @@
+{
+  "$schema": "./portfolio.schema.json",
+  "meta": {
+    "version": "1.0.0",
+    "updatedAt": "2026-12-13",
+    "language": "en",
+    "assetBase": "src/assets",
+    "notes": [
+      "Resume summary says 9 years, but the dated timeline (2018-12 to now) adds up to about 8. Site shows no year count.",
+      "Resume.pdf typo: 'seperating' (Evaluation Platform bullet). Fixed in this file."
+    ]
+  },
+
+  "profile": {
+    "name": "Venkatraman Sundararajan",
+    "role": "Lead Software Development Engineer in Test",
+    "shortRole": "Lead SDET",
+    "company": "HackerRank",
+    "location": "Bangalore, India",
+    "timezone": "IST",
+    "careerStart": "2018-12",
+    "taglines": [
+      "AI Quality Platforms",
+      "LLM & Agent Evaluation",
+      "Quality Infrastructure",
+      "Accessibility Engineering"
+    ],
+    "intro": "I build the AI quality platforms engineering teams ship on: self-service LLM and agent evaluation, AI-driven test generation, and accessibility engineering, backed by reliable test infrastructure.",
+    "summary": "Lead SDET with 9 years of experience architecting AI quality platforms, test automation, and scalable engineering infrastructure. Specialized in LLM and conversational AI evaluation, AI-driven test generation, agentic workflows, multimodal AI testing, and model benchmarking. Proven track record of building quality platforms and cloud-native test infrastructure adopted across engineering teams, improving product quality, reliability, and engineering productivity.",
+    "resumeUrl": "https://drive.google.com/file/d/1gresuXMnNgHNaBIFKTqnbqgS_Caps0gC/view?usp=drive_link",
+    "seo": {
+      "title": "Venkatraman Sundararajan | Lead SDET, AI Quality Platforms",
+      "description": "Lead SDET at HackerRank building AI quality platforms: self-service LLM and agent evaluation, AI-driven test generation, accessibility engineering, and reliable test infrastructure.",
+      "shareDescription": "Self-service LLM and agent evaluation, AI-driven test generation, accessibility engineering, and reliable test infrastructure."
+    }
+  },
+
+  "contact": {
+    "email": "venkatramans054@gmail.com",
+    "links": [
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/venkatraman-sundararajan-971870148/",
+        "icon": "linkedin"
+      },
+      {
+        "id": "github",
+        "label": "GitHub",
+        "url": "https://github.com/Venkatramans54",
+        "icon": "github"
+      }
+    ]
+  },
+
+  "metrics": [
+    {
+      "id": "ai-eval-runs",
+      "value": 1000,
+      "suffix": "+",
+      "label": "AI evaluation runs supported",
+      "tags": ["ai", "evaluation"]
+    },
+    {
+      "id": "test-authoring",
+      "value": 65,
+      "suffix": "%",
+      "label": "Less manual test authoring",
+      "tags": ["ai", "test-generation"]
+    },
+    {
+      "id": "visual-inspection",
+      "value": 80,
+      "suffix": "%",
+      "label": "Less manual visual inspection",
+      "tags": ["ai", "visual"]
+    },
+    {
+      "id": "feature-flags",
+      "value": 150,
+      "suffix": "+",
+      "label": "Obsolete feature flags removed",
+      "tags": ["tech-debt"]
+    },
+    {
+      "id": "a11y-violations",
+      "value": 500,
+      "suffix": "+",
+      "label": "Accessibility violations resolved",
+      "tags": ["accessibility"]
+    }
+  ],
+
+  "skills": [
+    {
+      "id": "ai-quality",
+      "title": "AI Quality & Evaluation",
+      "items": [
+        { "id": "llm-prompt-eval", "name": "LLM & Prompt Evaluation", "icon": "openai", "channels": ["web"] },
+        { "id": "llm-eval", "name": "LLM Evaluation", "channels": ["resume"] },
+        { "id": "llm-as-judge", "name": "LLM-as-Judge", "icon": "balance-scale" },
+        { "id": "promptfoo", "name": "Promptfoo", "icon": "flask" },
+        {
+          "id": "ai-test-generation",
+          "name": "AI Test Generation",
+          "icon": "robot-alt",
+          "variants": { "resume": { "name": "AI-Driven Test Generation" } }
+        },
+        { "id": "agentic-workflows", "name": "Agentic Workflows", "icon": "robot" },
+        { "id": "prompt-eval", "name": "Prompt Evaluation", "channels": ["resume"] },
+        { "id": "multi-model-benchmarking", "name": "Multi-Model Benchmarking", "icon": "chart-line" },
+        { "id": "ai-assisted-dev", "name": "AI-Assisted Dev (Claude Code, Codex)", "icon": "claude", "channels": ["web"] }
+      ]
+    },
+    {
+      "id": "languages",
+      "title": "Languages & Frameworks",
+      "variants": { "resume": { "title": "Languages" } },
+      "items": [
+        { "id": "javascript", "name": "JavaScript", "icon": "javascript" },
+        { "id": "typescript", "name": "TypeScript", "icon": "typescript" },
+        { "id": "java", "name": "Java", "icon": "java" },
+        { "id": "groovy", "name": "Groovy", "icon": "groovy" },
+        { "id": "python", "name": "Python", "icon": "python", "channels": ["web"] },
+        { "id": "nextjs", "name": "Next.js", "icon": "nextdotjs", "channels": ["web"] }
+      ]
+    },
+    {
+      "id": "quality-engineering",
+      "title": "Quality Engineering",
+      "items": [
+        { "id": "playwright", "name": "Playwright", "icon": "playwright" },
+        { "id": "selenium", "name": "Selenium", "icon": "selenium" },
+        { "id": "k6", "name": "K6", "icon": "k6" },
+        { "id": "bdd", "name": "BDD", "icon": "cucumber" },
+        { "id": "api-testing", "name": "API Testing", "icon": "postman" },
+        {
+          "id": "visual-regression",
+          "name": "Visual Regression",
+          "icon": "compare",
+          "variants": { "resume": { "name": "Visual Regression Testing" } }
+        },
+        { "id": "cross-browser", "name": "Cross-Browser Testing", "icon": "globe" }
+      ]
+    },
+    {
+      "id": "platform-cloud",
+      "title": "Platform, CI/CD & Cloud",
+      "items": [
+        { "id": "jenkins", "name": "Jenkins", "icon": "jenkins" },
+        { "id": "github-actions", "name": "GitHub Actions", "icon": "github-actions" },
+        { "id": "docker", "name": "Docker", "icon": "docker" },
+        { "id": "kubernetes", "name": "Kubernetes", "icon": "kubernetes" },
+        { "id": "terraform", "name": "Terraform", "icon": "terraform" },
+        {
+          "id": "aws",
+          "name": "AWS (S3, SQS)",
+          "icon": "aws",
+          "variants": { "resume": { "name": "AWS services" } }
+        },
+        { "id": "cicd-architecture", "name": "CI/CD Architecture", "icon": "code-branch" },
+        { "id": "test-infrastructure", "name": "Test Infrastructure", "channels": ["resume"] },
+        { "id": "launchdarkly", "name": "LaunchDarkly", "icon": "flag", "channels": ["web"] }
+      ]
+    },
+    {
+      "id": "observability",
+      "title": "Observability & Reliability",
+      "items": [
+        { "id": "kibana", "name": "Kibana", "icon": "kibana" },
+        { "id": "cloudwatch", "name": "CloudWatch", "icon": "amazoncloudwatch" },
+        { "id": "test-observability", "name": "Test Observability", "channels": ["resume"] },
+        { "id": "flakiness-detection", "name": "Flakiness Detection", "icon": "bug" },
+        { "id": "failure-triage", "name": "Failure Triage", "icon": "search" },
+        { "id": "regression-reliability", "name": "Regression Reliability", "channels": ["resume"] }
+      ]
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility Engineering",
+      "items": [
+        { "id": "wcag", "name": "WCAG 2.2 AA", "icon": "universal-access" },
+        { "id": "en-301-549", "name": "EN 301 549", "icon": "accessibility-new" },
+        { "id": "section-508", "name": "Section 508", "icon": "file-contract" },
+        { "id": "axe-core", "name": "axe-core", "icon": "bug" },
+        { "id": "voiceover", "name": "VoiceOver", "icon": "accessibility" },
+        { "id": "accessibility-testing", "name": "Accessibility Testing", "channels": ["resume"] }
+      ]
+    }
+  ],
+
+  "experience": [
+    {
+      "id": "hackerrank",
+      "organisation": "HackerRank",
+      "city": "Bangalore",
+      "url": "https://www.hackerrank.com/",
+      "logo": "hackerrank_logo.png",
+      "roles": [
+        {
+          "id": "hackerrank-lead-sdet",
+          "title": "Lead Software Development Engineer in Test",
+          "start": "2022-02",
+          "end": null,
+          "focus": "Evolving the **AI evaluation platform** and leading the product-wide **accessibility program**.",
+          "categories": [
+            { "id": "ai-platforms", "label": "AI quality platforms & tooling" },
+            { "id": "reliability", "label": "Reliability, infrastructure & engineering health" },
+            { "id": "a11y-leadership", "label": "Accessibility & leadership" }
+          ],
+          "bullets": [
+            {
+              "id": "hr-eval-platform",
+              "category": "ai-platforms",
+              "text": "Built a **self-service evaluation platform for AI agents**. Teams onboard any agent with **no code** and get multi-turn simulations scored by **LLM-as-Judge**, with repeatable comparisons across models and versions. **1,000+ runs**.",
+              "variants": {
+                "resume": {
+                  "text": "Architected and built an AI evaluation platform for conversational agents, enabling model benchmarking, version comparison, and quality/safety regression detection across engineering teams, supporting 1,000+ evaluation runs."
+                }
+              },
+              "metric": "ai-eval-runs",
+              "tags": ["ai", "evaluation", "platform"]
+            },
+            {
+              "id": "hr-e2e-generation",
+              "category": "ai-platforms",
+              "text": "Led adoption of **AI-driven E2E test generation** across multiple scrums, **cutting manual test authoring by 65%**.",
+              "variants": {
+                "resume": {
+                  "text": "Led the development and adoption of an AI-driven e2e test generation system across multiple engineering scrums, reducing manual test authoring by 65% and standardizing test creation workflows organization-wide."
+                }
+              },
+              "metric": "test-authoring",
+              "tags": ["ai", "test-generation", "bdd"]
+            },
+            {
+              "id": "hr-visual-regression",
+              "category": "ai-platforms",
+              "text": "Built an **AI-assisted visual regression framework** (image comparison plus multimodal analysis), **cutting manual inspection by 80%**.",
+              "variants": {
+                "resume": {
+                  "text": "Built an AI-assisted visual regression framework combining image comparison with multimodal analysis to identify meaningful UI regressions, reducing manual visual inspection by 80%."
+                }
+              },
+              "metric": "visual-inspection",
+              "tags": ["ai", "visual"]
+            },
+            {
+              "id": "hr-failure-triage",
+              "category": "ai-platforms",
+              "text": "Architected **AI-assisted failure triage** that separates automation, infrastructure, and application failures and improves regression stability.",
+              "variants": {
+                "resume": {
+                  "text": "Architected an AI-assisted failure triage system that improved regression stability and accelerated identification of automation, infrastructure, and application failures."
+                }
+              },
+              "tags": ["ai", "triage", "reliability"]
+            },
+            {
+              "id": "hr-qa-infra",
+              "category": "reliability",
+              "text": "Owned core **QA infrastructure** across **Jenkins CI/CD, Kubernetes QA environments, and AWS** for reliable, scalable test execution.",
+              "variants": {
+                "resume": {
+                  "text": "Owned core quality engineering infrastructure across Jenkins CI/CD, Kubernetes-based QA environments, and AWS, enabling reliable and scalable test execution."
+                }
+              },
+              "tags": ["infra", "ci-cd"]
+            },
+            {
+              "id": "hr-quality-dashboards",
+              "category": "reliability",
+              "text": "Built **quality dashboards** for test execution, coverage, accessibility, and governance that squads and leadership act on.",
+              "channels": ["web"],
+              "tags": ["observability"]
+            },
+            {
+              "id": "hr-feature-flags",
+              "category": "reliability",
+              "text": "**Removed 150+ obsolete feature flags** and the code behind them, reducing technical debt and release risk.",
+              "variants": {
+                "resume": {
+                  "text": "Drove engineering health initiatives across products, eliminating 150+ obsolete feature flags and associated code, reducing technical debt, improving maintainability, and lowering release risks."
+                }
+              },
+              "metric": "feature-flags",
+              "tags": ["tech-debt"]
+            },
+            {
+              "id": "hr-accessibility",
+              "category": "a11y-leadership",
+              "text": "Led product-wide **accessibility engineering**: **500+ violations resolved** toward **WCAG 2.2 AA, EN 301 549, and Section 508**.",
+              "variants": {
+                "resume": {
+                  "text": "Led product-wide accessibility engineering initiatives, resolving 500+ violations and advancing products toward WCAG 2.2 AA, EN 301 549, and Section 508 requirements."
+                }
+              },
+              "metric": "a11y-violations",
+              "tags": ["accessibility"]
+            },
+            {
+              "id": "hr-hiring",
+              "category": "a11y-leadership",
+              "text": "Drove **SDET hiring**: **100+ interviews, ~10 engineers hired**. Mentor engineers on automation architecture and AI quality engineering.",
+              "variants": {
+                "resume": {
+                  "text": "Drove SDET hiring and technical enablement, conducting 100+ interviews, helping hire ~10 engineers, and mentoring engineers on automation architecture, AI quality engineering, and engineering practices."
+                }
+              },
+              "tags": ["hiring", "leadership", "mentoring"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optisol",
+      "organisation": "Optisol Business Solutions",
+      "city": "Chennai",
+      "url": "https://www.optisolbusiness.com/",
+      "logo": "optisol_logo.jpeg",
+      "roles": [
+        {
+          "id": "optisol-automation-analyst",
+          "title": "Automation Analyst",
+          "start": "2021-06",
+          "end": "2022-02",
+          "bullets": [
+            {
+              "id": "op-framework",
+              "text": "Established a reusable **Java/Selenium UI and Newman API automation framework** adopted across multiple products, improving consistency and scalability of test automation.",
+              "variants": {
+                "resume": {
+                  "text": "Established a reusable Java/Selenium based UI and Newman based API automation framework adopted across multiple products, improving consistency and scalability of test automation."
+                }
+              },
+              "tags": ["automation", "framework"]
+            },
+            {
+              "id": "op-workflows",
+              "text": "**Automated critical user and service workflows**, accelerating regression readiness and increasing release confidence.",
+              "tags": ["automation"]
+            },
+            {
+              "id": "op-mentoring",
+              "text": "Contributed to **recruitment and mentoring** of junior engineers, helping transition team members from **manual testing to automation engineering**.",
+              "variants": {
+                "resume": {
+                  "text": "Contributed to recruitment and mentoring junior engineers, helping transition team members from manual testing to automation engineering."
+                }
+              },
+              "tags": ["hiring", "mentoring"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infosys",
+      "organisation": "Infosys Private Limited",
+      "city": "Chennai",
+      "url": "https://www.infosys.com/",
+      "logo": "infosys_logo.jpeg",
+      "roles": [
+        {
+          "id": "infosys-test-engineer",
+          "title": "Test Engineer",
+          "start": "2018-12",
+          "end": "2021-06",
+          "bullets": [
+            {
+              "id": "in-scenarios",
+              "text": "Analyzed **requirements, specifications, and project artifacts** to develop structured test scenarios, strengthening test coverage and early defect detection.",
+              "tags": ["test-design"]
+            },
+            {
+              "id": "in-framework",
+              "text": "Contributed to a scalable **Java/Selenium UI automation framework** using the **Page Object Model**, improving maintainability and enabling efficient expansion of automated test suites.",
+              "variants": {
+                "resume": {
+                  "text": "Contributed to a scalable Java/Selenium based UI automation framework using Page Object Model, improving maintainability and enabling efficient expansion of automated test suites."
+                }
+              },
+              "tags": ["automation", "framework"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+
+  "projects": [
+    {
+      "id": "evaluation-platform",
+      "title": "Evaluation Platform for AI Agents",
+      "image": "project-dashboard-suite.svg",
+      "outcome": "1,000+ runs",
+      "keywords": ["Agent Evaluation", "Multi-Model Benchmarking", "LLM-as-Judge", "Self-Service Platform"],
+      "tags": ["ai", "evaluation", "platform"],
+      "summary": "Self-service platform that scores AI agents with parallel multi-turn simulations, so teams can compare models and versions without writing platform code.",
+      "flow": ["Next.js control plane", "SQS queue", "Python workers", "LLM-as-Judge scoring", "S3 reports"],
+      "caseStudy": [
+        {
+          "title": "Self-service by design",
+          "text": "Teams onboard any agent with no code: evaluators, judge models, and datasets are configuration."
+        },
+        {
+          "title": "Control plane and workers",
+          "text": "A Next.js control plane owns definitions, RBAC, and run state. A Python SQS worker executes runs, so each side scales and ships on its own."
+        },
+        {
+          "title": "Scoring you can trust",
+          "text": "LLM-as-Judge scoring plus sandboxed script metrics, with results written to S3 reports for repeatable comparisons."
+        }
+      ],
+      "bullets": [
+        {
+          "id": "ep-architecture",
+          "text": "Architected a self-service evaluation platform for AI agents, separating a Next.js control plane (definitions, RBAC, run state) from a Python SQS worker that executes runs.",
+          "channels": ["resume"]
+        },
+        {
+          "id": "ep-onboarding",
+          "text": "Enabled no-code onboarding of any agent through configurable evaluators: agents, user personalities, metrics, judge models and golden datasets, supporting repeatable comparisons.",
+          "channels": ["resume"]
+        },
+        {
+          "id": "ep-simulation",
+          "text": "Implemented parallel multi-turn simulations with transcript-based LLM-as-Judge scoring, plus deterministic script metrics run in a locked-down sandbox.",
+          "channels": ["resume"]
+        },
+        {
+          "id": "ep-async",
+          "text": "Built asynchronous execution and reporting using SQS, distributed workers, and S3, with run lifecycle management, failure handling, and automated report generation.",
+          "channels": ["resume"]
+        }
+      ],
+      "stack": [
+        { "name": "Next.js", "icon": "nextdotjs" },
+        { "name": "Python", "icon": "python" },
+        { "name": "SQS", "icon": "amazonsqs" },
+        { "name": "LLM-as-Judge", "icon": "balance-scale" }
+      ],
+      "links": {}
+    },
+    {
+      "id": "e2e-generation",
+      "title": "AI-driven E2E Test Generation System",
+      "image": "project-ai-e2e.svg",
+      "outcome": "65% less authoring",
+      "keywords": ["Generative AI", "Test Automation", "BDD"],
+      "tags": ["ai", "test-generation", "bdd"],
+      "summary": "AI platform that generates structured E2E scenarios and feeds them into standardized BDD workflows, adopted across multiple squads and cutting manual test authoring by 65%.",
+      "caseStudy": [
+        { "title": "Before", "text": "One-off scripts per engineer." },
+        { "title": "After", "text": "AI-generated scenarios in shared BDD." },
+        { "title": "Result", "text": "65% less authoring, many squads." }
+      ],
+      "bullets": [
+        {
+          "id": "e2e-platform",
+          "text": "Architected an AI-driven platform to generate structured E2E test scenarios, transforming test creation from one-off scripting into a reusable engineering capability.",
+          "channels": ["resume"]
+        },
+        {
+          "id": "e2e-bdd",
+          "text": "Integrated generated scenarios into standardized BDD workflows, enabling consistent test authoring and adoption across multiple engineering squads.",
+          "channels": ["resume"]
+        },
+        {
+          "id": "e2e-result",
+          "text": "Reduced manual test authoring effort by 65% through AI-assisted test generation.",
+          "channels": ["resume"]
+        }
+      ],
+      "stack": [
+        { "name": "TypeScript", "icon": "typescript" },
+        { "name": "Playwright", "icon": "testing-library" },
+        { "name": "BDD", "icon": "cucumber" },
+        { "name": "Generative AI", "icon": "openai" }
+      ],
+      "links": {}
+    },
+    {
+      "id": "visual-testing",
+      "title": "AI-Powered Visual Testing Framework",
+      "image": "project-visual-testing.svg",
+      "outcome": "80% less inspection",
+      "keywords": ["Computer Vision", "Multimodal AI", "Visual Regression", "AWS"],
+      "tags": ["ai", "visual"],
+      "summary": "Screenshot comparison that pairs pixel-level diffs with multimodal AI to tell real UI regressions from expected content changes. Confidence-based classification, ignore rules, interactive review reports, and S3 baselines.",
+      "bullets": [
+        {
+          "id": "vt-framework",
+          "text": "Architected an AI-powered screenshot comparison framework combining pixel-level image comparison with multimodal AI analysis to distinguish meaningful UI regressions from expected content variations.",
+          "channels": ["resume"]
+        },
+        {
+          "id": "vt-analysis",
+          "text": "Designed AI analysis with confidence-based classification, contextual ignore rules, response validation, and retry handling to improve the signal quality of visual regression results.",
+          "channels": ["resume"]
+        },
+        {
+          "id": "vt-reporting",
+          "text": "Built automated visual diff processing and interactive reporting, enabling teams to review, categorize, and manually validate detected UI differences.",
+          "channels": ["resume"]
+        },
+        {
+          "id": "vt-storage",
+          "text": "Integrated AWS S3 for environment-specific baseline and screenshot management, supporting scalable storage and automated report generation.",
+          "channels": ["resume"]
+        },
+        {
+          "id": "vt-result",
+          "text": "Reduced manual visual inspection by 80% while expanding automated UI regression coverage.",
+          "channels": ["resume"]
+        }
+      ],
+      "stack": [
+        { "name": "Multimodal AI", "icon": "openai" },
+        { "name": "Image Comparison", "icon": "compare" },
+        { "name": "AWS S3", "icon": "amazons3" }
+      ],
+      "links": {}
+    },
+    {
+      "id": "failure-triage",
+      "title": "AI-Assisted Failure Triage",
+      "image": "project-regression.svg",
+      "channels": ["web"],
+      "tags": ["ai", "triage", "reliability"],
+      "summary": "Triage system that sorts regression failures into automation, infrastructure, and application causes, so teams find the real problem faster and keep regression runs stable.",
+      "stack": [
+        { "name": "Jenkins", "icon": "jenkins" },
+        { "name": "GitHub Actions", "icon": "github-actions" },
+        { "name": "Kibana", "icon": "kibana" },
+        { "name": "AI Triage", "icon": "robot-alt" }
+      ],
+      "links": {}
+    },
+    {
+      "id": "accessibility-program",
+      "title": "Accessibility Engineering Program",
+      "image": "project-accessibility.svg",
+      "channels": ["web"],
+      "outcome": "500+ violations resolved",
+      "tags": ["accessibility"],
+      "summary": "Product-wide accessibility program with tracking dashboards, axe-core coverage, screen reader and VoiceOver checks, working toward WCAG 2.2 AA, EN 301 549, and Section 508.",
+      "stack": [
+        { "name": "WCAG 2.2 AA", "icon": "universal-access" },
+        { "name": "axe-core", "icon": "bug" },
+        { "name": "VoiceOver", "icon": "accessibility" },
+        { "name": "Kibana", "icon": "kibana" }
+      ],
+      "links": {}
+    }
+  ],
+
+  "education": [
+    {
+      "id": "sri-krishna",
+      "school": "Sri Krishna Arts & Science College",
+      "city": "Coimbatore",
+      "degree": "Masters in Software Systems",
+      "start": "2013",
+      "end": "2018",
+      "grade": { "label": "CGPA", "value": 8.9, "scale": 10 },
+      "note": "Strong foundation in software systems and engineering fundamentals.",
+      "logo": "krishna_logo.jpeg"
+    }
+  ],
+
+  "writing": []
+}

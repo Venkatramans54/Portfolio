@@ -1,135 +1,188 @@
-import { useState, useEffect } from "react";
-import { close, menu } from "../assets";
-import { navLinks } from "../constants";
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { close, menu, venkatLogo } from "../assets";
+import { navLinks, resumeLink } from "../constants";
 import { scrollToSection } from "../lib/helperFunctions";
-import { motion } from "framer-motion";
 
 const Navbar = () => {
-  const [toggle, setToggle] = useState(false);
+  const [open, setOpen] = useState(false);
   const [showNavbar, setShowNavbar] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const [activeSection, setActiveSection] = useState("skills");
+  const [activeSection, setActiveSection] = useState(navLinks[0].id);
+  const lastScrollY = useRef(0);
+  const openRef = useRef(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY < lastScrollY) {
-        setShowNavbar(true);
-      } else {
-        setShowNavbar(false);
-      }
-      setLastScrollY(window.scrollY);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+    openRef.current = open;
+  }, [open]);
 
   useEffect(() => {
     const updateActiveSection = () => {
       const marker = window.scrollY + 160;
-      let currentSection = navLinks[0]?.id;
-      const pageBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 8;
+      const pageBottom =
+        window.innerHeight + window.scrollY >= document.body.offsetHeight - 8;
 
       if (pageBottom) {
-        setActiveSection(navLinks[navLinks.length - 1]?.id);
+        setActiveSection(navLinks[navLinks.length - 1].id);
         return;
       }
 
+      let current = navLinks[0].id;
       navLinks.forEach((nav) => {
         const section = document.getElementById(nav.id);
         if (!section) return;
-
-        const sectionTop = section.offsetTop;
-        const sectionBottom = sectionTop + section.offsetHeight;
-
-        if (marker >= sectionTop && marker < sectionBottom) {
-          currentSection = nav.id;
+        const top = section.offsetTop;
+        if (marker >= top && marker < top + section.offsetHeight) {
+          current = nav.id;
         }
       });
+      setActiveSection(current);
+    };
 
-      if (currentSection) {
-        setActiveSection(currentSection);
-      }
+    const handleScroll = () => {
+      const y = window.scrollY;
+      // Hide while reading downward, reveal on any upward scroll.
+      setShowNavbar(y < 80 || y < lastScrollY.current || openRef.current);
+      lastScrollY.current = y;
+      updateActiveSection();
     };
 
     updateActiveSection();
-    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", updateActiveSection);
-
     return () => {
-      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", updateActiveSection);
     };
   }, []);
 
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  const goTo = (event, id) => {
+    event.preventDefault();
+    setOpen(false);
+    scrollToSection(id);
+  };
+
   return (
-    <motion.nav
+    <motion.header
       initial={{ y: -100 }}
       animate={{ y: showNavbar ? 0 : -100 }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
-      className="nav-styles justify-end sm:px-16 px-6"
+      className="site-nav"
     >
-      {/* List of links */}
-      <ul className="list-none sm:flex hidden justify-end items-center p-4">
-        {navLinks.map((nav, index) => (
-          <li
-            key={nav.id}
-            className={`relative font-poppins font-normal cursor-pointer text-[16px] ${
-              index === navLinks.length - 1 ? "mr-0" : "mr-10"
-            } ${
-              activeSection === nav.id
-                ? "text-teal-100"
-                : "text-white hover:text-teal-200"
-            }`}
-            onClick={() => scrollToSection(nav.id)}
-          >
-            {nav.title}
-            <span
-              className={`absolute -bottom-2 left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-gradient-to-r from-cyan-200 via-teal-300 to-cyan-400 transition-all duration-300 ${
-                activeSection === nav.id ? "w-[78%] opacity-100" : "w-0 opacity-0"
-              }`}
-            />
-          </li>
-        ))}
-      </ul>
-
-      {/* only for mobile devices, created separately */}
-      <div className="sm:hidden flex flex-1 justify-end items-center">
-        {/* shows toggle icon based on its state */}
-        <img
-          src={toggle ? close : menu}
-          alt="menu"
-          className="w-[28px] h-[28px] object-contain"
-          // correct way to change state using the prev
-          // version of the same state using a callback function
-          onClick={() => setToggle((prev) => !prev)}
-        />
-
-        <div
-          className={`${toggle ? "flex" : "hidden"} p-6 bg-black-gradient
-        absolute top-20 right-0 mx-4 my-2
-        min-w-[140px] rounded-xl sidebar`}
+      <div className="mx-auto flex h-[68px] w-full items-center justify-between px-6 sm:px-16 xl:max-w-[1280px] xl:px-0">
+        <a
+          href="#home"
+          onClick={(event) => {
+            event.preventDefault();
+            setOpen(false);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          className="flex items-center gap-3"
+          aria-label="Venkatraman Sundararajan, back to top"
         >
-          <ul className="list-none flex flex-col justify-end items-center flex-1">
-            {navLinks.map((nav, index) => (
-              <li
+          <img src={venkatLogo} alt="" className="h-9 w-9" />
+          <span className="hidden font-poppins text-[15px] font-semibold tracking-[-0.01em] text-white ss:inline">
+            Venkatraman S.
+          </span>
+        </a>
+
+        <nav aria-label="Primary" className="hidden items-center gap-1 sm:flex">
+          {navLinks.map((nav) => {
+            const isActive = activeSection === nav.id;
+            return (
+              <a
                 key={nav.id}
-                className={`font-poppins font-normal cursor-pointer text-[16px] ${
-                  index === navLinks.length - 1 ? "mb-0" : "mb-4"
-                } ${activeSection === nav.id ? "text-teal-200" : "text-white"}`}
+                href={`#${nav.id}`}
+                onClick={(event) => goTo(event, nav.id)}
+                aria-current={isActive ? "true" : undefined}
+                className={`relative rounded-full px-4 py-2 font-poppins text-[14px] transition-colors duration-200 ${
+                  isActive ? "text-white" : "text-slate-400 hover:text-white"
+                }`}
               >
-                <a
-                  href={`#${nav.id}`}
-                  onClick={() => setToggle(false)}
-                >
-                  {nav.title}
-                </a>
-              </li>
-            ))}
-          </ul>
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    className="absolute inset-0 rounded-full border border-teal-200/20 bg-teal-200/10"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="relative">{nav.title}</span>
+              </a>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <a
+            href={resumeLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary hidden !px-4 !py-2 !text-[13px] sm:inline-flex"
+          >
+            Resume
+          </a>
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] sm:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((prev) => !prev)}
+          >
+            <img src={open ? close : menu} alt="" className="h-[22px] w-[22px] object-contain" />
+          </button>
         </div>
       </div>
-    </motion.nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="mobile-menu"
+            aria-label="Mobile"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="border-t border-white/10 px-6 pb-5 pt-3 sm:hidden"
+          >
+            <ul className="flex flex-col">
+              {navLinks.map((nav) => (
+                <li key={nav.id}>
+                  <a
+                    href={`#${nav.id}`}
+                    onClick={(event) => goTo(event, nav.id)}
+                    aria-current={activeSection === nav.id ? "true" : undefined}
+                    className={`block rounded-xl px-3 py-3 font-poppins text-[16px] ${
+                      activeSection === nav.id
+                        ? "bg-teal-200/10 text-white"
+                        : "text-slate-300"
+                    }`}
+                  >
+                    {nav.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a
+              href={resumeLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary mt-3 w-full"
+            >
+              Resume
+            </a>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 };
 
